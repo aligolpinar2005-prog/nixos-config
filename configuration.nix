@@ -64,7 +64,7 @@
     options = lib.mkForce "--delete-older-than 7d";
   };
   nix.optimise.automatic = true;
-
+  nix.settings.experimental-features = [ "nix-command" ];
   # Ağ ve Zaman Dilimi (Kablolu enp6s0)
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;

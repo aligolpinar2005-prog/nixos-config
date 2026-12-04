@@ -14,7 +14,6 @@
     fastfetch
     btop                   # Modern terminal sistem/RAM/CPU izleyicisi
 
-
     # Oyun & Lutris Araçları
     (lutris.override {
       extraLibraries = pkgs: [
@@ -58,22 +57,21 @@
     '';
 
     shellAliases = {
-      nixos-apply = "cd /etc/nixos && sudo git add . && sudo nixos-rebuild switch --flake .#nixos";
-      nixos-update = "cd /etc/nixos && sudo nix flake update && sudo git add . && sudo nixos-rebuild switch --flake .#nixos";
-      nixos-push = "cd /etc/nixos && sudo git add . && sudo git commit -m 'NixOS guncelleme' && sudo git push";
+      nixos-apply = "cd /etc/nixos && sudo nixos-rebuild switch";
+      nixos-update = "cd /etc/nixos && sudo nix-channel --update && sudo nixos-rebuild switch";
+      nixos-push = "cd /etc/nixos && git add . && git commit -m 'NixOS guncelleme' && git push";
       ll = "ls -la";
     };
   };
 
   programs.home-manager.enable = true;
   programs.yt-dlp = {
-  enable = true;
-  settings = {
-    embed-thumbnail = true;
-    embed-metadata = true;
-    remux-video = "mp4";
-    # İndirilen dosyaların kaydedileceği varsayılan dizin:
-    output = "%(title)s [%(id)s].%(ext)s";
+    enable = true;
+    settings = {
+      embed-thumbnail = true;
+      embed-metadata = true;
+      remux-video = "mp4";
+      output = "%(title)s [%(id)s].%(ext)s";
+    };
   };
-};
 }
