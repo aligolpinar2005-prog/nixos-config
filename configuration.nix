@@ -3,7 +3,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    <home-manager/nixos>
   ];
 
   # Klasik NixOS kanal ve yapılandırma arama yolları
@@ -136,13 +135,7 @@
     extraGroups = [ "networkmanager" "wheel" "video" "gamemode" ];
   };
 
-  # Home Manager Ayarları
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    backupFileExtension = "backup";
-    users.hicabi = import ./home.nix;
-  };
+
 
   # VirtualBox ve Extension Pack
   virtualisation.virtualbox.host = {
