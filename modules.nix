@@ -72,59 +72,27 @@
 
   nixpkgs.config.allowUnfree = true;
 
-<<<<<<< HEAD
   # Akonadi/PIM Devre Dışı Bırakma ve Google Chrome Wayland/VA-API Overlay'leri
+  programs.kde-pim.enable = false;
+
   nixpkgs.overlays = [
-    (final: prev: {
-      kdePackages = prev.kdePackages.overrideScope (kfinal: kprev: {
-        akonadi = prev.emptyDirectory;
-        akonadi-calendar = prev.emptyDirectory;
-        akonadi-contacts = prev.emptyDirectory;
-        akonadi-import-wizard = prev.emptyDirectory;
-        akonadi-mime = prev.emptyDirectory;
-        akonadi-notes = prev.emptyDirectory;
-        akonadi-search = prev.emptyDirectory;
-        akonadiconsole = prev.emptyDirectory;
-        akregator = prev.emptyDirectory;
-        grantlee-editor = prev.emptyDirectory;
-        itinerary = prev.emptyDirectory;
-        kaddressbook = prev.emptyDirectory;
-        kalarm = prev.emptyDirectory;
-        kdepim-addons = prev.emptyDirectory;
-        kdepim-runtime = prev.emptyDirectory;
-        kleopatra = prev.emptyDirectory;
-        kmail = prev.emptyDirectory;
-        kmail-account-wizard = prev.emptyDirectory;
-        kontact = prev.emptyDirectory;
-        korganizer = prev.emptyDirectory;
-        ktnef = prev.emptyDirectory;
-        mbox-importer = prev.emptyDirectory;
-        merkuro = prev.emptyDirectory;
-        pim-data-exporter = prev.emptyDirectory;
-        pim-sieve-editor = prev.emptyDirectory;
-        zanshin = prev.emptyDirectory;
-      });
-=======
- # Akonadi/PIM paketlerinin yanlışlıkla değerlendirilmesini engellemek için throw kullanımı:
- programs.kde-pim.enable = false;
-  nixpkgs.overlays = [
-    (final: prev: {
-      kdePackages = prev.kdePackages.overrideScope (kfinal: kprev:
-        let
-          pimPackages = [
-            "akonadi" "akonadi-calendar" "akonadi-contacts" "akonadi-import-wizard"
-            "akonadi-mime" "akonadi-notes" "akonadi-search" "akonadiconsole"
-            "akregator" "grantlee-editor" "itinerary" "kaddressbook" "kalarm"
-            "kdepim-addons" "kdepim-runtime" "kleopatra" "kmail"
-            "kmail-account-wizard" "kontact" "korganizer" "ktnef"
-            "mbox-importer" "merkuro" "pim-data-exporter" "pim-sieve-editor"
-            "zanshin"
-          ];
-        in
-        prev.lib.genAttrs pimPackages (name: throw "${name} devre dışı bırakıldı.")
-      );
->>>>>>> babd981 (Update NixOS config, disable KDE PIM, and configure Chrome flags)
-    })
+    (final: prev:
+      let
+        pimPackages = [
+          "akonadi" "akonadi-calendar" "akonadi-contacts" "akonadi-import-wizard"
+          "akonadi-mime" "akonadi-notes" "akonadi-search" "akonadiconsole"
+          "akregator" "grantlee-editor" "itinerary" "kaddressbook" "kalarm"
+          "kdepim-addons" "kdepim-runtime" "kleopatra" "kmail"
+          "kmail-account-wizard" "kontact" "korganizer" "ktnef"
+          "mbox-importer" "merkuro" "pim-data-exporter" "pim-sieve-editor"
+          "zanshin"
+        ];
+      in
+      {
+        kdePackages = prev.kdePackages.overrideScope (kfinal: kprev:
+          prev.lib.genAttrs pimPackages (_: prev.emptyDirectory)
+        );
+      })
     (final: prev: {
       google-chrome = prev.google-chrome.override {
         commandLineArgs = [
@@ -136,8 +104,4 @@
       };
     })
   ];
-<<<<<<< HEAD
-=======
-
->>>>>>> babd981 (Update NixOS config, disable KDE PIM, and configure Chrome flags)
 }

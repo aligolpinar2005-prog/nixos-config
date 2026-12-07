@@ -14,31 +14,17 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-<<<<<<< HEAD
-    { device = "/dev/disk/by-uuid/7b2bafa9-df5e-4d47-bea0-19f209658b72";
-=======
     { device = "/dev/disk/by-uuid/e97a5f9f-b702-49f9-af68-53023b7321f4";
->>>>>>> babd981 (Update NixOS config, disable KDE PIM, and configure Chrome flags)
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-<<<<<<< HEAD
-    { device = "/dev/disk/by-uuid/8AB1-8B0D";
-=======
     { device = "/dev/disk/by-uuid/48F8-E5D1";
->>>>>>> babd981 (Update NixOS config, disable KDE PIM, and configure Chrome flags)
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-<<<<<<< HEAD
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/bcd448e1-c31a-4b3e-ab74-20330eb3151c"; }
-    ];
-=======
   swapDevices = [ ];
->>>>>>> babd981 (Update NixOS config, disable KDE PIM, and configure Chrome flags)
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
