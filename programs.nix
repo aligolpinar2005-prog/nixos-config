@@ -86,6 +86,9 @@
     wget
     aria2
     yt-dlp
+    handbrake
+    converseen
+    hunspellDicts.tr_TR
     (lutris.override {
       extraLibraries = pkgs: [
         pkgs.libadwaita
@@ -94,7 +97,7 @@
     })
     protonup-qt
     mangohud
-
+    kdePackages.kasts
     # Medya Codecleri ve Donanım Hızlandırma Araçları
     ffmpeg-full
     gst_all_1.gstreamer
