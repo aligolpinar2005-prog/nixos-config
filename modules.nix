@@ -72,6 +72,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
+<<<<<<< HEAD
   # Akonadi/PIM Devre Dışı Bırakma ve Google Chrome Wayland/VA-API Overlay'leri
   nixpkgs.overlays = [
     (final: prev: {
@@ -103,6 +104,26 @@
         pim-sieve-editor = prev.emptyDirectory;
         zanshin = prev.emptyDirectory;
       });
+=======
+ # Akonadi/PIM paketlerinin yanlışlıkla değerlendirilmesini engellemek için throw kullanımı:
+ programs.kde-pim.enable = false;
+  nixpkgs.overlays = [
+    (final: prev: {
+      kdePackages = prev.kdePackages.overrideScope (kfinal: kprev:
+        let
+          pimPackages = [
+            "akonadi" "akonadi-calendar" "akonadi-contacts" "akonadi-import-wizard"
+            "akonadi-mime" "akonadi-notes" "akonadi-search" "akonadiconsole"
+            "akregator" "grantlee-editor" "itinerary" "kaddressbook" "kalarm"
+            "kdepim-addons" "kdepim-runtime" "kleopatra" "kmail"
+            "kmail-account-wizard" "kontact" "korganizer" "ktnef"
+            "mbox-importer" "merkuro" "pim-data-exporter" "pim-sieve-editor"
+            "zanshin"
+          ];
+        in
+        prev.lib.genAttrs pimPackages (name: throw "${name} devre dışı bırakıldı.")
+      );
+>>>>>>> babd981 (Update NixOS config, disable KDE PIM, and configure Chrome flags)
     })
     (final: prev: {
       google-chrome = prev.google-chrome.override {
@@ -115,4 +136,8 @@
       };
     })
   ];
+<<<<<<< HEAD
+=======
+
+>>>>>>> babd981 (Update NixOS config, disable KDE PIM, and configure Chrome flags)
 }
