@@ -111,7 +111,7 @@
     kdePackages.ark             # Arşiv yöneticisi
     kdePackages.partitionmanager # Grafiksel disk bölümleme aracı
     kdePackages.kasts           # Podcast istemcisi
-
+    kdePackages.plasma-desktop
     # Multimedya ve Video Düzenleme/İndirme Araçları
     video-downloader
     yt-dlp
