@@ -101,7 +101,6 @@
     # Masaüstü, Ofis ve Kişisel Üretkenlik
     google-chrome
     telegram-desktop
-    obsidian
     libreoffice-qt
     rclone                 # Bulut depolama senkronizasyonu
     hunspellDicts.tr_TR    # Ofis ve sistem için Türkçe imla kılavuzu
