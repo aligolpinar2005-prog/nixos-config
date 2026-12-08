@@ -131,7 +131,6 @@
       ];
     })
     gearlever              # AppImage paketlerini sisteme entegre eden harika arayüz
-
     # Gelişmiş Medya Codecleri ve Sürücü Altyapısı
     ffmpeg-full
     gst_all_1.gstreamer
