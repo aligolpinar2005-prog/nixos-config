@@ -45,6 +45,11 @@
   nix.optimise.automatic = true;
   nix.settings.experimental-features = [ "nix-command" ];
 
+   hardware.firmware = [
+        pkgs.linux-firmware
+    ];
+
+
   # NVIDIA RTX 4060 (Ada Lovelace) ve Donanım Hızlandırma Ayarları
   services.xserver.videoDrivers = [ "nvidia" ];
 

@@ -7,6 +7,11 @@
     enable = true;
     interval = "weekly";
   };
+  # Enable firmware updates.
+    services.fwupd.enable = true;
+
+    # Load balancer.
+    services.irqbalance.enable = true;
 
   # KDE Plasma 6 (Wayland Aktif) ve Klavye Düzeni
   services.xserver.enable = true;

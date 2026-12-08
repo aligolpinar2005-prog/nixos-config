@@ -89,6 +89,12 @@
     handbrake
     converseen
     hunspellDicts.tr_TR
+    telegram-desktop
+    bat
+    net-tools
+    dnslookup
+    python3
+    ripgrep
     (lutris.override {
       extraLibraries = pkgs: [
         pkgs.libadwaita
