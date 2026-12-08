@@ -1,112 +1,42 @@
 { config, pkgs, lib, ... }:
 
 {
-  # Bootloader Ayarları
+  # Bootloader (Sistem Açılış Yönetimi) Ayarları
   boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 2;
+  boot.loader.systemd-boot.configurationLimit = 2; # Eski jenerasyonların disk kaplamasını önler
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Güncel Çekirdek ve Donanım Parametreleri (Ryzen 5 7600 + RTX 4060 + Samsung DP-1 144Hz)
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # Çekirdek Paketleri ve Modülleri
+  boot.kernelPackages = pkgs.linuxPackages_latest; # En güncel kararlı Linux kernel sürümü
   boot.initrd.availableKernelModules = [ "nvme" ];
+
+  # Çekirdek Başlangıç Parametreleri (Kernel Params)
   boot.kernelParams = [
-    "amd_pstate=active"          # Ryzen 5 7600 (Zen 4) modern frekans ve boost yönetimi
-    "nvidia-drm.fbdev=1"         # KDE Plasma 6 Wayland üzerinde akıcı görüntü
-    "video=DP-1:1920x1080@144"   # Samsung LS24AG30x açılışta doğrudan 144Hz
+    "amd_pstate=active"          # Ryzen 5 7600 (Zen 4) için modern frekans ve performans yönetimi
+    "nvidia-drm.fbdev=1"         # KDE Plasma 6 Wayland oturumunda takılmasız, akıcı görüntü
+    "video=DP-1:1920x1080@144"   # Samsung LS24AG30x monitörü açılıştan itibaren doğrudan 144Hz çalıştırır
   ];
 
-  # AMD Ryzen 5 7600 Microcode, Firmware ve Güç Yönetimi
-  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-  hardware.enableRedistributableFirmware = true;
+  # İşlemci Güç Yönetimi Politikası
   powerManagement.enable = true;
   powerManagement.cpuFreqGovernor = "schedutil";
 
-  # Bellek (32 GB DDR5) ve Phison NVMe SSD Optimizasyonu
+  # zRAM Sıkıştırılmış Takas Alanı (Sanal Bellek) Optimizasyonu
   zramSwap = {
     enable = true;
-    algorithm = "zstd";
-    memoryPercent = 25; # 8 GB sıkıştırılmış sanal takas alanı
+    algorithm = "zstd"; # En yüksek sıkıştırma oranına sahip modern algoritma
+    memoryPercent = 25; # 32 GB RAM'in 8 GB'lık kısmını sıkıştırılmış Swap yapar
   };
+
+  # SSD Ömrünü Korumak İçin /tmp Dizinini RAM'e Taşıma
   boot.tmp = {
     useTmpfs = true;
-    tmpfsSize = "50%";  # /tmp dizinini RAM'de tutarak Phison NVMe ömrünü korur
+    tmpfsSize = "50%";  # Geçici dosyalar RAM'de çözülür, Phison NVMe SSD'ye yazma yükü binmez
   };
+
+  # Çekirdek Sanal Bellek Davranış Ayarları (Sysctl)
   boot.kernel.sysctl = {
-    "vm.swappiness" = 180;
-    "vm.vfs_cache_pressure" = 50;
+    "vm.swappiness" = 180;         # zRAM optimize çalışması için agresif swap kullanımı
+    "vm.vfs_cache_pressure" = 50;  # Sistem dosyası önbelleğini RAM'de daha uzun süre tutar
   };
-
-  # Otomatik Çöp Toplama (Garbage Collection) ve Disk Optimizasyonu
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = lib.mkForce "--delete-older-than 7d";
-  };
-  nix.optimise.automatic = true;
-  nix.settings.experimental-features = [ "nix-command" ];
-
-   hardware.firmware = [
-        pkgs.linux-firmware
-    ];
-
-
-  # NVIDIA RTX 4060 (Ada Lovelace) ve Donanım Hızlandırma Ayarları
-  services.xserver.videoDrivers = [ "nvidia" ];
-
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-    extraPackages = with pkgs; [
-      nvidia-vaapi-driver    # NVIDIA RTX 4060 VA-API desteği
-      libvdpau-va-gl         # VDPAU -> OpenGL/VA-API köprüsü
-      libva-vdpau-driver     # Güncel VDPAU sürücüsü
-      libva                  # Video Acceleration API
-      libva-utils            # vainfo doğrulama aracı
-      mesa                   # Ryzen 5 7600 dahili Radeon iGPU desteği
-    ];
-  };
-
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement.enable = false;
-    powerManagement.finegrained = false;
-    open = true;             # RTX 4060 için resmi açık çekirdek modülü
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
-  };
-
-  nixpkgs.config.allowUnfree = true;
-
-  # Akonadi/PIM Devre Dışı Bırakma ve Google Chrome Wayland/VA-API Overlay'leri
-  programs.kde-pim.enable = false;
-
-  nixpkgs.overlays = [
-    (final: prev:
-      let
-        pimPackages = [
-          "akonadi" "akonadi-calendar" "akonadi-contacts" "akonadi-import-wizard"
-          "akonadi-mime" "akonadi-notes" "akonadi-search" "akonadiconsole"
-          "akregator" "grantlee-editor" "itinerary" "kaddressbook" "kalarm"
-          "kdepim-addons" "kdepim-runtime" "kleopatra" "kmail"
-          "kmail-account-wizard" "kontact" "korganizer" "ktnef"
-          "mbox-importer" "merkuro" "pim-data-exporter" "pim-sieve-editor"
-          "zanshin"
-        ];
-      in
-      {
-        kdePackages = prev.kdePackages.overrideScope (kfinal: kprev:
-          prev.lib.genAttrs pimPackages (_: prev.emptyDirectory)
-        );
-      })
-    (final: prev: {
-      google-chrome = prev.google-chrome.override {
-        commandLineArgs = [
-          "--ozone-platform-hint=auto"
-          "--enable-features=VaapiVideoDecodeLinuxGL"
-          "--use-gl=angle"
-          "--use-angle=vulkan"
-        ];
-      };
-    })
-  ];
 }
