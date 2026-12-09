@@ -1,0 +1,84 @@
+{ config, pkgs, lib, ... }:
+
+{
+  programs.gamemode.enable = true;
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "nvidia";
+    NVD_BACKEND = "direct";
+    MOZ_DISABLE_RDD_SANDBOX = "1";
+    VDPAU_DRIVER = "nvidia";
+    NIXOS_OZONE_WL = "1";
+  };
+
+  environment.systemPackages = with pkgs; [
+    # Temel Sistem ve Donanım Analizi
+    git
+    usbutils
+    pciutils
+    nvme-cli
+    smartmontools
+    lm_sensors
+    p7zip
+    unzip
+    wget
+    aria2
+    net-tools
+    dnslookup
+    ripgrep
+    python3
+    bat
+    btop
+    fastfetch
+
+    # NixOS Araçları
+    nix-index
+    comma
+    alejandra
+    manix
+
+    # Masaüstü ve Ofis
+    libreoffice-qt
+    rclone
+    hunspellDicts.tr_TR
+
+    # KDE Plasma Araçları
+    kdePackages.filelight
+    kdePackages.kate
+    kdePackages.ark
+    kdePackages.partitionmanager
+    kdePackages.kasts
+
+    # Multimedya ve Medya Codecleri
+    video-downloader
+    yt-dlp
+    handbrake
+    converseen
+    mpv
+    vlc
+    ffmpeg-full
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-ugly
+    gst_all_1.gst-libav
+    nvtopPackages.nvidia
+
+    # Oyun Araçları
+    protonup-qt
+    mangohud
+    (lutris.override {
+      extraLibraries = pkgs: [
+        pkgs.libadwaita
+        pkgs.gtk3
+      ];
+    })
+    gearlever
+  ];
+}

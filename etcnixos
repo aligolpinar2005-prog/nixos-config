@@ -1,0 +1,20 @@
+/etc/nixos/
+├── flake.nix
+├── hardware-configuration.nix          # Mevcut donanım/UUID dosyanızı buraya koruyun
+├── hosts/
+│   └── nixos/
+│       └── default.nix                 # Ana sistem birleşimi, yerelleştirme, Ventoy bağlama, kullanıcı
+├── hardware/
+│   ├── gpu.nix                         # NVIDIA RTX 4060, VA-API/VDPAU, LACT, kernel DRM/monitör
+│   ├── bluetooth.nix                   # Bluetooth altyapısı + Barrot BT 5.4 (33fa:0010) UDEV kuralı
+│   └── storage-power.nix               # fstrim, fwupd, irqbalance, zram, /tmp tmpfs, sysctl
+├── modules/
+│   ├── boot-kernel.nix                 # systemd-boot, linuxPackages_latest, amd_pstate, schedutil
+│   ├── desktop-plasma.nix              # KDE Plasma 6, SDDM Wayland, auto-login, tr klavye, PIM overlay
+│   ├── audio-pipewire.nix              # PipeWire, WirePlumber, rtkit, 32-bit ALSA/Pulse
+│   └── virtualization.nix              # VirtualBox host + extension pack, flatpak
+├── programs/
+│   ├── system-packages.nix             # Sistem genelinde gereken CLI, analiz, medya, oyun, KDE araçları
+│   └── overlays.nix                    # Chrome Wayland/Vulkan overlay (ve gerekiyorsa ek overlay'ler)
+└── home/
+    └── hicabi.nix                      # Home Manager: Firefox, Git, Bash alias/fastfetch, yt-dlp, kullanıcı araçları
