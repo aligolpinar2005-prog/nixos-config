@@ -53,7 +53,7 @@
     kdePackages.ark
     kdePackages.partitionmanager
     kdePackages.kasts
-
+    kdePackages.qtwebsockets
     # Multimedya ve Medya Codecleri
     video-downloader
     yt-dlp
