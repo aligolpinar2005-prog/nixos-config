@@ -9,12 +9,12 @@
     "amd_pstate=active"
   ];
 
-  # Gigabyte A620M H sensör ve fan kontrol modülleri
-  boot.extraModulePackages = [ config.boot.kernelPackages.it87 ];
+   # Gigabyte A620M H sensör ve fan kontrol modülleri
   boot.kernelModules = [ "it87" "k10temp" ];
   boot.extraModprobeConfig = ''
     options it87 ignore_resource_conflict=1
   '';
+
 
   powerManagement.enable = true;
   powerManagement.cpuFreqGovernor = "schedutil";
