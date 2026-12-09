@@ -35,6 +35,7 @@
     bat
     btop
     fastfetch
+    cava
 
 
     # NixOS Araçları
