@@ -36,6 +36,7 @@
     btop
     fastfetch
 
+
     # NixOS Araçları
     nix-index
     comma
