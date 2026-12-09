@@ -2,6 +2,7 @@
 
 {
   programs.gamemode.enable = true;
+  programs.coolercontrol.enable = true;
 
   programs.appimage = {
     enable = true;
