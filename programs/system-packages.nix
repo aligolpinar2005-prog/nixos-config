@@ -37,7 +37,8 @@
     btop
     fastfetch
     cava
-
+    antigravity-cli
+    opencode
 
     # NixOS Araçları
     nix-index
@@ -57,9 +58,9 @@
     kdePackages.partitionmanager
     kdePackages.kasts
     kdePackages.qtwebsockets
+
     # Multimedya ve Medya Codecleri
     video-downloader
-    yt-dlp
     handbrake
     converseen
     mpv

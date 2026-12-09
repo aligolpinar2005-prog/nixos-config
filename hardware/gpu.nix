@@ -1,13 +1,10 @@
 { config, pkgs, lib, ... }:
 
 {
-  nixpkgs.config.allowUnfree = true;
-
   services.xserver.videoDrivers = [ "nvidia" ];
   services.lact.enable = true;
 
   hardware.firmware = [ pkgs.linux-firmware ];
-
 
   hardware.graphics = {
     enable = true;

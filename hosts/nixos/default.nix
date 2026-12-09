@@ -10,7 +10,7 @@
     ../../modules/desktop-plasma.nix
     ../../modules/audio-pipewire.nix
     ../../modules/virtualization.nix
-    ../../modules/framewidge.nix
+
     ../../programs/system-packages.nix
     ../../programs/overlays.nix
   ];
