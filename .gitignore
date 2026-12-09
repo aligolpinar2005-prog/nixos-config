@@ -1,0 +1,22 @@
+# Nix / Flake Derleme Çıktıları
+result
+result-*
+
+# Editör ve IDE Geçici Dosyaları
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# İşletim Sistemi Artıkları
+.DS_Store
+Thumbs.db
+
+# Hassas Veriler, Şifreler ve Özel Anahtarlar
+*.key
+*.pem
+*.age
+secrets.yaml
+secrets.json
+.env
