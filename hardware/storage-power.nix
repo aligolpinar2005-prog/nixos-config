@@ -1,10 +1,12 @@
 { config, pkgs, lib, ... }:
 
 {
-
-# İşlemci mikrokodu (AMD) ve genel donanım yazılımları için sistem geneli ayar
+  # İşlemci mikrokodu (AMD) ve genel donanım yazılımları için sistem geneli ayar
   hardware.enableRedistributableFirmware = true;
 
+  # Harici cihazlar (telefon MTP), ağ paylaşımları (SMB) ve sanal dosya sistemleri
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
   services.fstrim = {
     enable = true;
     interval = "weekly";

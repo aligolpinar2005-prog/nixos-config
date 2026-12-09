@@ -3,6 +3,22 @@
 {
   programs.gamemode.enable = true;
   programs.coolercontrol.enable = true;
+  programs.ssh.startAgent = true;
+
+    # Dışarıdan indirilen hazır Linux binary'lerini çalıştırma desteği
+  programs.nix-ld.enable = true;
+
+  # Steam ve oyun kolu udev kuralları
+  programs.steam = {
+    enable = true;
+    gamescopeSession.enable = true;
+  };
+  services.udev.packages = with pkgs; [
+    game-devices-udev-rules
+  ];
+
+  # Geliştirici ortamı otomasyonu
+  programs.direnv.enable = true;
 
   programs.appimage = {
     enable = true;

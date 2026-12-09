@@ -11,9 +11,18 @@
   home.stateVersion = "26.11";
 
   programs.home-manager.enable = true;
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    matchBlocks."*" = {
+      addKeysToAgent = "yes";
+    };
+  };
+
 
   programs.git = {
     enable = true;
+    lfs.enable = true;
     settings = {
       user = {
         name = "aligolpinar2005-prog";
@@ -21,6 +30,7 @@
       };
     };
   };
+
 
   xdg.configFile."yt-dlp/config".text = ''
     --embed-thumbnail
