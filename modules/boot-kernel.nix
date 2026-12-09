@@ -4,6 +4,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 2;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelModules = [ "cros_ec" "cros_ec_lpcs" ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
