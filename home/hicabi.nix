@@ -11,14 +11,16 @@
   home.stateVersion = "26.11";
 
   programs.home-manager.enable = true;
-  programs.ssh = {
+    programs.ssh = {
     enable = true;
+    enableDefaultConfig = false;
     settings = {
       "*" = {
         AddKeysToAgent = "yes";
       };
     };
   };
+
 
   programs.git = {
     enable = true;

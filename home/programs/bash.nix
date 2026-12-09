@@ -8,9 +8,9 @@
     '';
     shellAliases = {
       ll = "ls -la";
-      nixos-apply = "cd /etc/nixos && sudo nixos-rebuild switch --flake .#nixos";
-      nixos-update = "cd /etc/nixos && nix flake update && sudo nixos-rebuild switch --flake .#nixos";
-      nixos-push = "cd /etc/nixos && git add . && git commit -m 'NixOS guncelleme' && git push";
+      nixos-apply = "cd /etc/nixos && sudo git add . && sudo nixos-rebuild switch --flake .#nixos";
+      nixos-update = "cd /etc/nixos && sudo nix flake update && sudo git add . && sudo nixos-rebuild switch --flake .#nixos";
+      nixos-push = "cd /etc/nixos && sudo git add . && sudo git commit -m 'NixOS guncelleme' && sudo git push";
       nixos-clean = "sudo nix-collect-garbage --delete-older-than 7d";
     };
   };
