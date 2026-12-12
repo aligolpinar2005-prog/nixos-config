@@ -70,6 +70,8 @@
     obs-studio
     vscode
     putty
+    whatsie
+
     # NixOS Araçları
     nix-index
     comma

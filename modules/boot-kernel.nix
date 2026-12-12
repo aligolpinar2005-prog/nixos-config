@@ -21,12 +21,14 @@
   powerManagement.enable = true;
   powerManagement.cpuFreqGovernor = "schedutil";
 
-  # Hazır derlenmiş CachyOS çekirdeklerini indirmek için güncel Attic binary cache
+
+    # Hazır derlenmiş CachyOS çekirdeklerini indirmek için güncel binary cache
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
-    substituters = [ "https://lantian.pub" ];
-    trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
+    extra-substituters = [ "https://cache.lantian.pub/lantian" ];
+    extra-trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
   };
+
 
   nix.gc = {
     automatic = true;
