@@ -55,7 +55,9 @@
     cava
     antigravity-cli
     opencode
-
+    localsend
+    github-desktop
+    fuse
     # NixOS Araçları
     nix-index
     comma
@@ -74,7 +76,7 @@
     kdePackages.partitionmanager
     kdePackages.kasts
     kdePackages.qtwebsockets
-
+    kdePackages.kdeconnect-kde
     # Multimedya ve Medya Codecleri
     video-downloader
     handbrake

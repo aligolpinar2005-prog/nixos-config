@@ -45,5 +45,6 @@
     google-chrome
     telegram-desktop
     yt-dlp
+    rclone
   ];
 }
