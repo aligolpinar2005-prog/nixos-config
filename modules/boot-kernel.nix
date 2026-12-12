@@ -1,25 +1,32 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 3;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # flake.nix içindeki 'cachyos' girdisiyle eşleşen Zen 4 + LTO çekirdeği
+  boot.kernelPackages = inputs.cachyos.legacyPackages.x86_64-linux.linuxPackages-cachyos-latest-lto-zen4;
+
   boot.kernelParams = [
     "amd_pstate=active"
   ];
 
-   # Gigabyte A620M H sensör ve fan kontrol modülleri
+  # Gigabyte A620M H sensör ve fan kontrol modülleri
   boot.kernelModules = [ "it87" "k10temp" ];
   boot.extraModprobeConfig = ''
     options it87 ignore_resource_conflict=1
   '';
 
-
   powerManagement.enable = true;
   powerManagement.cpuFreqGovernor = "schedutil";
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # Hazır derlenmiş CachyOS çekirdeklerini indirmek için Attic binary cache
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    substituters = [ "https://xuyh0120.win" ];
+    trusted-public-keys = [ "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" ];
+  };
 
   nix.gc = {
     automatic = true;

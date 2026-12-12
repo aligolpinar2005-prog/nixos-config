@@ -11,7 +11,8 @@
   home.stateVersion = "26.11";
 
   programs.home-manager.enable = true;
-    programs.ssh = {
+
+  programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
     settings = {
@@ -21,18 +22,22 @@
     };
   };
 
-
   programs.git = {
     enable = true;
-    lfs.enable = true;
+    lfs.enable = false;
     settings = {
       user = {
         name = "aligolpinar2005-prog";
         email = "aligolpinar2005@gmail.com";
       };
+      filter.lfs = {
+        clean = "git-lfs clean -- %f";
+        smudge = "git-lfs smudge -- %f";
+        process = "git-lfs filter-process";
+        required = true;
+      };
     };
   };
-
 
   xdg.configFile."yt-dlp/config".text = ''
     --embed-thumbnail
@@ -46,5 +51,6 @@
     telegram-desktop
     yt-dlp
     rclone
+    git-lfs
   ];
 }

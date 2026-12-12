@@ -58,6 +58,9 @@
     localsend
     github-desktop
     fuse
+    ananicy-rules-cachyos
+    obs-studio
+    vscode
     # NixOS Araçları
     nix-index
     comma
