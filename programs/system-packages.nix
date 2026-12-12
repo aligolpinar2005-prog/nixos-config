@@ -3,9 +3,8 @@
 {
   programs.gamemode.enable = true;
   programs.coolercontrol.enable = true;
-  programs.ssh.startAgent = true;
 
-    # Dışarıdan indirilen hazır Linux binary'lerini çalıştırma desteği
+  # Dışarıdan indirilen hazır Linux binary'lerini çalıştırma desteği
   programs.nix-ld.enable = true;
 
   # Steam ve oyun kolu udev kuralları
@@ -19,6 +18,16 @@
 
   # Geliştirici ortamı otomasyonu
   programs.direnv.enable = true;
+
+  # XDG Portal ve Secret Service (Flatpak ve masaüstü uygulamaları için)
+  xdg.portal = {
+    enable = true;
+    xdgOpenUsePortal = true;
+    extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
+  };
+
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.sddm.enableGnomeKeyring = true;
 
   programs.appimage = {
     enable = true;
@@ -56,11 +65,11 @@
     antigravity-cli
     opencode
     localsend
-    github-desktop
     fuse
     ananicy-rules-cachyos
     obs-studio
     vscode
+
     # NixOS Araçları
     nix-index
     comma
@@ -80,6 +89,7 @@
     kdePackages.kasts
     kdePackages.qtwebsockets
     kdePackages.kdeconnect-kde
+
     # Multimedya ve Medya Codecleri
     video-downloader
     handbrake
