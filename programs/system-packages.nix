@@ -69,7 +69,7 @@
     ananicy-rules-cachyos
     obs-studio
     vscode
-
+    putty
     # NixOS Araçları
     nix-index
     comma
