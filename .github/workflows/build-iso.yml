@@ -1,0 +1,37 @@
+name: Build Custom NixOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "iso-*"
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free up disk space on runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android /swapfile || true
+          df -h
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Configure Nix cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Build ISO
+        run: nix build .#iso --print-build-logs
+
+      - name: Upload ISO to Release
+        if: startsWith(github.ref, 'refs/tags/iso-')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: result/iso/*.iso

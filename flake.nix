@@ -56,7 +56,18 @@
       ];
     };
 
-    packages.${system}.default =
-      self.nixosConfigurations.nixos.config.system.build.toplevel;
+    nixosConfigurations.iso = nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = {inherit inputs;};
+      modules = [
+        "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix"
+        ./custom-iso.nix
+      ];
+    };
+
+    packages.${system} = {
+      default = self.nixosConfigurations.nixos.config.system.build.toplevel;
+      iso = self.nixosConfigurations.iso.config.system.build.isoImage;
+    };
   };
 }
