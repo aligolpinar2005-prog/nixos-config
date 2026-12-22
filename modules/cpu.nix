@@ -6,6 +6,10 @@
     "amd_pstate=active" # Zen 4 için en verimli donanımsal frekans ölçekleme sürücüsü
   ];
 
+  # Ryzen 5 7600 (Zen 4) için optimize edilmiş CachyOS çekirdeği
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-zen4;
+
+
   # Sıcaklık sensörü (k10temp) ve sanallaştırma (KVM/AMD-V) modülleri
   boot.kernelModules = [
     "k10temp"

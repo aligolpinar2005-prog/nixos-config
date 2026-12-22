@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   # 1. PCIe / IOMMU ve Güç Yönetimi Çekirdek Parametreleri
@@ -14,16 +14,6 @@
     pciutils
   ];
 
-  # 3. Çok Çekirdekli İşlemcilerde (Ryzen 5 7600) PCIe Kesme (IRQ) Dengelemesi
-  # Ağ kartı, NVMe ve GPU kesmelerini 12 izleğe dengeli dağıtarak takılmaları önler
-  services.irqbalance.enable = true;
-
-  # 4. NVMe SSD ve PCIe Depolama I/O Zamanlayıcı Optimizasyonu
-  # NVMe SSD'ler donanımsal çoklu kuyruk kullandığı için 'none' en hızlı ve kararlı seçenektir
-  services.udev.extraRules = ''
-    ACTION=="add|change", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="none"
-  '';
-
-  # 5. Masaüstü Sistemlerde PCIe Ses Kartı / USB / Wi-Fi Uyku Kopmalarını Önleme
+  # 3. Masaüstü Sistemlerde PCIe Ses Kartı / USB / Wi-Fi Uyku Kopmalarını Önleme
   powerManagement.powertop.enable = false;
 }

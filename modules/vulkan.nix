@@ -16,17 +16,13 @@
     ];
   };
 
-  # 2. NVIDIA Vulkan ICD ve Shader Önbellek Değişkenleri
+  # 2. Hem 64-bit hem 32-bit (Steam/Proton) NVIDIA Vulkan ICD Tanımı
+  # (Shader önbellek değişkenleri opengl.nix üzerinden devralınır)
   environment.sessionVariables = {
-    # Uygulamaların doğrudan NVIDIA Vulkan sürücüsünü kullanmasını sağlar
-    VK_ICD_FILENAMES = "/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.x86_64.json";
-
-    # DXVK / VKD3D oyunlarında gölgelendirici derleme takılmalarını (stutter) azaltır
-    __GL_SHADER_DISK_CACHE = "1";
-    __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+    VK_ICD_FILENAMES = "/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.x86_64.json:/run/opengl-driver-32/share/vulkan/icd.d/nvidia_icd.i686.json";
   };
 
-  # 3. Vulkan Test ve Bilgi Araçları (vulkaninfo, vkcube vb.)
+  # 3. Vulkan Test ve Bilgi Araçları
   environment.systemPackages = with pkgs; [
     vulkan-tools
     vulkan-headers

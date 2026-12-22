@@ -5,6 +5,8 @@
     ./hardware-configuration.nix
     # Donanım ve Sistem Modülleri
     ./modules/bellek.nix
+    ./modules/dil.nix
+    ./modules/disk.nix
     ./modules/cpu.nix
     ./modules/gpu.nix
     ./modules/kesme.nix
@@ -29,15 +31,22 @@
   # Ağ ve Yerelleştirme (Türkiye / İzmir)
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
-  time.timeZone = "Europe/Istanbul";
-  i18n.defaultLocale = "tr_TR.UTF-8";
-  console.keyMap = "trq";
+
 
   # Flake ve Nix Ayarları
-  nix.settings = {
+    nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
+    substituters = [
+      "https://nixos.org"
+      "https://xuyh0120.win"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
+    ];
   };
+
   nixpkgs.config.allowUnfree = true;
 
   # Kullanıcı Tanımı (hicabi)
